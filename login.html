@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ON AGENDAR - Iniciar Sesión</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <!-- Login Card -->
+        <div class="login-card" id="loginCard">
+            <div class="login-header">
+                <div class="logo-empresarial">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h1>ON AGENDAR</h1>
+                </div>
+                <p class="slogan">Gestión Empresarial Inteligente</p>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="username">
+                        <i class="fas fa-user"></i> Usuario
+                    </label>
+                    <input type="text" id="username" placeholder="Ingresa tu usuario" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i> Contraseña
+                    </label>
+                    <input type="password" id="password" placeholder="Ingresa tu contraseña" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block btn-empresarial">
+                    <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <p>¿No tienes cuenta? <a href="#" id="showRegister" class="auth-link">Crear cuenta empresarial</a></p>
+            </div>
+        </div>
+
+        <!-- Register Card -->
+        <div class="login-card hidden" id="registerCard">
+            <div class="login-header">
+                <div class="logo-empresarial">
+                    <i class="fas fa-building"></i>
+                    <h1>ON AGENDAR</h1>
+                </div>
+                <p class="slogan">Registro Empresarial</p>
+            </div>
+
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label for="regUsername">
+                        <i class="fas fa-user-tie"></i> Usuario
+                    </label>
+                    <input type="text" id="regUsername" placeholder="Nombre de usuario empresarial" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">
+                        <i class="fas fa-envelope"></i> Email Corporativo
+                    </label>
+                    <input type="email" id="regEmail" placeholder="correo@empresa.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">
+                        <i class="fas fa-key"></i> Contraseña
+                    </label>
+                    <input type="password" id="regPassword" placeholder="Contraseña segura" required>
+                </div>
+                <div class="form-group">
+                    <label for="regConfirmPassword">
+                        <i class="fas fa-check-circle"></i> Confirmar Contraseña
+                    </label>
+                    <input type="password" id="regConfirmPassword" placeholder="Repetir contraseña" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block btn-empresarial">
+                    <i class="fas fa-user-plus"></i> Crear Cuenta Empresarial
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <p>¿Ya tienes cuenta? <a href="#" id="showLogin" class="auth-link">Iniciar sesión</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

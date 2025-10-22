@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ON AGENDAR - Dashboard Empresarial</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header Empresarial -->
+    <header class="header-empresarial">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-empresarial">
+                    <i class="fas fa-calendar-alt"></i>
+                    <div class="logo-text">
+                        <span class="logo-main">ON AGENDAR</span>
+                        <span class="logo-sub">Business Suite</span>
+                    </div>
+                </div>
+                <div class="user-info">
+                    <div class="user-welcome">
+                        <span class="welcome-text">Bienvenido,</span>
+                        <span id="username" class="username">Usuario</span>
+                    </div>
+                    <div class="user-avatar" id="userInitial">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <button class="btn btn-outline btn-logout" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Salir
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Empresarial -->
+    <nav class="nav-empresarial">
+        <div class="container">
+            <ul class="nav-tabs">
+                <li>
+                    <a href="#dashboard" class="nav-link active" data-tab="dashboard">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#calendar" class="nav-link" data-tab="calendar">
+                        <i class="fas fa-calendar"></i>
+                        <span>Agenda</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#finances" class="nav-link" data-tab="finances">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Finanzas</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#purchases" class="nav-link" data-tab="purchases">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>Compras</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#notes" class="nav-link" data-tab="notes">
+                        <i class="fas fa-sticky-note"></i>
+                        <span>Notas</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-empresarial">
+        <div class="container">
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <div class="dashboard-header">
+                    <h1 class="dashboard-title">Dashboard Empresarial</h1>
+                    <p class="dashboard-subtitle">Resumen general de tu gestión</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card primary">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Eventos del Mes</h3>
+                            <p class="stat-number" id="statEvents">0</p>
+                            <span class="stat-label">Reuniones y recordatorios</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card success">
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Balance Actual</h3>
+                            <p class="stat-number" id="statBalance">$0.00</p>
+                            <span class="stat-label">Estado financiero</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card warning">
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Compras Pendientes</h3>
+                            <p class="stat-number" id="statPurchases">0</p>
+                            <span class="stat-label">Por evaluar</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card info">
+                        <div class="stat-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Notas Activas</h3>
+                            <p class="stat-number" id="statNotes">0</p>
+                            <span class="stat-label">Documentos importantes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-content">
+                    <div class="content-grid">
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-bell"></i> Próximos Eventos</h3>
+                                <button class="btn btn-sm btn-primary" onclick="app.showTab('calendar')">
+                                    Ver Agenda
+                                </button>
+                            </div>
+                            <div id="dashboardEvents" class="card-content">
+                                <div class="empty-state">
+                                    <i class="fas fa-calendar-plus"></i>
+                                    <p>No hay eventos próximos</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-chart-line"></i> Resumen Financiero</h3>
+                                <button class="btn btn-sm btn-primary" onclick="app.showTab('finances')">
+                                    Ver Finanzas
+                                </button>
+                            </div>
+                            <div id="dashboardFinances" class="card-content">
+                                <div class="empty-state">
+                                    <i class="fas fa-chart-pie"></i>
+                                    <p>No hay datos financieros</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calendar Tab -->
+            <div id="calendar" class="tab-content">
+                <div class="section-header">
+                    <h2><i class="fas fa-calendar"></i> Gestión de Agenda</h2>
+                    <p>Organiza tus reuniones, eventos y recordatorios</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Calendario Corporativo</h3>
+                        <button class="btn btn-primary" id="addEventBtn">
+                            <i class="fas fa-plus"></i> Nuevo Evento
+                        </button>
+                    </div>
+                    <div class="calendar-container">
+                        <div class="calendar-header">
+                            <button class="btn btn-outline" id="prevMonth">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <h3 id="currentMonth">Enero 2024</h3>
+                            <button class="btn btn-outline" id="nextMonth">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        <div class="calendar" id="calendarGrid">
+                            <!-- Calendar will be generated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Próximos Eventos</h3>
+                    </div>
+                    <div id="upcomingEvents" class="events-list">
+                        <div class="empty-state">
+                            <i class="fas fa-calendar-day"></i>
+                            <p>No hay eventos programados</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Finances Tab -->
+            <div id="finances" class="tab-content">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-pie"></i> Control Financiero</h2>
+                    <p>Gestión de ingresos, gastos y análisis financiero</p>
+                </div>
+
+                <div class="finance-dashboard">
+                    <div class="stats-grid">
+                        <div class="stat-card success">
+                            <div class="stat-icon">
+                                <i class="fas fa-arrow-up"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Ingresos Totales</h3>
+                                <p class="stat-number" id="totalIncome">$0.00</p>
+                                <span class="stat-label">Este mes</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card danger">
+                            <div class="stat-icon">
+                                <i class="fas fa-arrow-down"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Gastos Totales</h3>
+                                <p class="stat-number" id="totalExpenses">$0.00</p>
+                                <span class="stat-label">Este mes</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card primary">
+                            <div class="stat-icon">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Balance General</h3>
+                                <p class="stat-number" id="totalBalance">$0.00</p>
+                                <span class="stat-label">Estado actual</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-grid">
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h3>Registro de Transacciones</h3>
+                                <button class="btn btn-primary" id="addTransactionBtn">
+                                    <i class="fas fa-plus"></i> Nueva Transacción
+                                </button>
+                            </div>
+                            <div class="card-content">
+                                <div id="transactionsList" class="transactions-container">
+                                    <div class="empty-state">
+                                        <i class="fas fa-receipt"></i>
+                                        <p>No hay transacciones registradas</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h3>Resumen por Categorías</h3>
+                            </div>
+                            <div class="card-content">
+                                <div id="financeChart" class="chart-container">
+                                    <div class="empty-state">
+                                        <i class="fas fa-chart-pie"></i>
+                                        <p>No hay datos para mostrar</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Purchases Tab -->
+            <div id="purchases" class="tab-content">
+                <div class="section-header">
+                    <h2><i class="fas fa-shopping-bag"></i> Gestión de Compras</h2>
+                    <p>Planificación y control de adquisiciones futuras</p>
+                </div>
+
+                <div class="purchases-dashboard">
+                    <div class="stats-grid">
+                        <div class="stat-card info">
+                            <div class="stat-icon">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Presupuesto Disponible</h3>
+                                <p class="stat-number" id="availableForPurchases">$0.00</p>
+                                <span class="stat-label">Para compras futuras</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card warning">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Compras Pendientes</h3>
+                                <p class="stat-number" id="pendingPurchases">0</p>
+                                <span class="stat-label">Por evaluar</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card success">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Compras Realizadas</h3>
+                                <p class="stat-number" id="completedPurchases">0</p>
+                                <span class="stat-label">Este mes</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Lista de Compras Futuras</h3>
+                            <button class="btn btn-primary" id="addPurchaseBtn">
+                                <i class="fas fa-plus"></i> Nueva Compra
+                            </button>
+                        </div>
+                        <div class="card-content">
+                            <div id="purchasesList" class="purchases-container">
+                                <div class="empty-state">
+                                    <i class="fas fa-shopping-basket"></i>
+                                    <p>No hay compras planificadas</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notes Tab -->
+            <div id="notes" class="tab-content">
+                <div class="section-header">
+                    <h2><i class="fas fa-sticky-note"></i> Bloc de Notas Corporativo</h2>
+                    <p>Gestión documental y notas importantes</p>
+                </div>
+
+                <div class="notes-dashboard">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Mis Notas</h3>
+                            <button class="btn btn-primary" id="addNoteBtn">
+                                <i class="fas fa-plus"></i> Nueva Nota
+                            </button>
+                        </div>
+                        <div class="card-content">
+                            <div id="notesGrid" class="notes-grid">
+                                <div class="empty-state">
+                                    <i class="fas fa-edit"></i>
+                                    <p>No hay notas creadas</p>
+                                    <small>Crea tu primera nota para comenzar</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <!-- Event Modal -->
+    <div id="eventModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-calendar-plus"></i> Nuevo Evento</h3>
+                <span class="close">&times;</span>
+            </div>
+            <form id="eventForm" class="modal-form">
+                <div class="form-group">
+                    <label for="eventTitle">Título del Evento</label>
+                    <input type="text" id="eventTitle" placeholder="Ej: Reunión con equipo de ventas" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventType">Tipo de Evento</label>
+                    <select id="eventType" required>
+                        <option value="reunion">Reunión</option>
+                        <option value="cumpleanos">Cumpleaños</option>
+                        <option value="recordatorio">Recordatorio</option>
+                        <option value="conferencia">Conferencia</option>
+                        <option value="entrevista">Entrevista</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="eventDate">Fecha del Evento</label>
+                    <input type="date" id="eventDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventDescription">Descripción</label>
+                    <textarea id="eventDescription" rows="4" placeholder="Detalles adicionales del evento..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelEvent">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Evento</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Transaction Modal -->
+    <div id="transactionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-exchange-alt"></i> Nueva Transacción</h3>
+                <span class="close">&times;</span>
+            </div>
+            <form id="transactionForm" class="modal-form">
+                <div class="form-group">
+                    <label for="transactionType">Tipo de Transacción</label>
+                    <select id="transactionType" required>
+                        <option value="ingreso">Ingreso</option>
+                        <option value="gasto">Gasto</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="transactionAmount">Monto</label>
+                    <input type="number" id="transactionAmount" step="0.01" placeholder="0.00" required>
+                </div>
+                <div class="form-group">
+                    <label for="transactionCategory">Categoría</label>
+                    <select id="transactionCategory" required>
+                        <optgroup label="Ingresos">
+                            <option value="salario">Salario</option>
+                            <option value="ventas">Ventas</option>
+                            <option value="inversiones">Inversiones</option>
+                            <option value="freelance">Freelance</option>
+                        </optgroup>
+                        <optgroup label="Gastos">
+                            <option value="alquiler">Alquiler</option>
+                            <option value="comida">Alimentación</option>
+                            <option value="transporte">Transporte</option>
+                            <option value="entretenimiento">Entretenimiento</option>
+                            <option value="servicios">Servicios</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="transactionDescription">Descripción</label>
+                    <input type="text" id="transactionDescription" placeholder="Descripción de la transacción" required>
+                </div>
+                <div class="form-group">
+                    <label for="transactionDate">Fecha</label>
+                    <input type="date" id="transactionDate" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelTransaction">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Registrar Transacción</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Purchase Modal -->
+    <div id="purchaseModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-cart-plus"></i> Nueva Compra Futura</h3>
+                <span class="close">&times;</span>
+            </div>
+            <form id="purchaseForm" class="modal-form">
+                <div class="form-group">
+                    <label for="purchaseItem">Artículo o Servicio</label>
+                    <input type="text" id="purchaseItem" placeholder="Ej: Nuevo equipo de computo" required>
+                </div>
+                <div class="form-group">
+                    <label for="purchasePrice">Precio Estimado</label>
+                    <input type="number" id="purchasePrice" step="0.01" placeholder="0.00" required>
+                </div>
+                <div class="form-group">
+                    <label for="purchasePriority">Prioridad</label>
+                    <select id="purchasePriority" required>
+                        <option value="baja">Baja</option>
+                        <option value="media">Media</option>
+                        <option value="alta">Alta</option>
+                        <option value="critica">Crítica</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="purchaseCategory">Categoría</label>
+                    <select id="purchaseCategory" required>
+                        <option value="tecnologia">Tecnología</option>
+                        <option value="oficina">Oficina</option>
+                        <option value="equipo">Equipo</option>
+                        <option value="software">Software</option>
+                        <option value="servicios">Servicios</option>
+                        <option value="otros">Otros</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="purchaseNotes">Notas Adicionales</label>
+                    <textarea id="purchaseNotes" rows="3" placeholder="Información adicional sobre la compra..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelPurchase">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Agregar a la Lista</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Note Modal -->
+    <div id="noteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Nueva Nota</h3>
+                <span class="close">&times;</span>
+            </div>
+            <form id="noteForm" class="modal-form">
+                <div class="form-group">
+                    <label for="noteTitle">Título de la Nota</label>
+                    <input type="text" id="noteTitle" placeholder="Título descriptivo" required>
+                </div>
+                <div class="form-group">
+                    <label for="noteContent">Contenido</label>
+                    <textarea id="noteContent" rows="6" placeholder="Escribe el contenido de tu nota..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="noteCategory">Categoría</label>
+                    <select id="noteCategory">
+                        <option value="personal">Personal</option>
+                        <option value="trabajo">Trabajo</option>
+                        <option value="ideas">Ideas</option>
+                        <option value="proyectos">Proyectos</option>
+                        <option value="recordatorios">Recordatorios</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="noteColor">Color de Fondo</label>
+                    <select id="noteColor">
+                        <option value="#fff9c4">Amarillo</option>
+                        <option value="#c8e6c9">Verde</option>
+                        <option value="#bbdefb">Azul</option>
+                        <option value="#ffcdd2">Rojo</option>
+                        <option value="#e1bee7">Morado</option>
+                        <option value="#f5f5f5">Blanco</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelNote">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Nota</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/calendar.js"></script>
+    <script src="js/finances.js"></script>
+    <script src="js/purchases.js"></script>
+    <script src="js/notes.js"></script>
+</body>
+</html>
